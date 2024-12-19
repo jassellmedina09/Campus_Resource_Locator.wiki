@@ -53,6 +53,51 @@ JSON Schema. 305Soft standard JSON schema
 
 
 # Metrics
+Here's the formatted section based on the provided information:
+
+---
+
+### **E. Metrics**
+
+#### **Metrics Description - HEART Framework**
+The HEART framework is used to measure and improve the user experience through the following metrics:
+
+1. **Happiness**  
+   Users find the app helpful, fun, and easy to use.
+   - **Leaving 4-5 stars**: Track user ratings in app stores or within the app.
+   - **Leaving reviews**: Collect user feedback through review prompts.
+   - **Re-using the app**: Monitor repeat engagement over time.
+   - **Net Promoter Score (NPS)**: Survey users on how likely they are to recommend the app to other students.
+   - **In-app user rating**: Include options for users to rate their experience on navigation, resource locating, and event discovery.
+   - **Comments and feedback**: Collect user reviews through in-app surveys.
+
+2. **Engagement**  
+   Users enjoy app content and keep engaging with it.
+   - **Using the app**: Measure overall usage trends.
+   - **Amount of searches**: Track how many searches are performed daily.
+   - **Daily Active Users (DAU)**: Monitor the number of unique users interacting with the app daily.
+   - **Session length**: Measure the average duration of user sessions.
+   - **Event interaction rate**: Track how often users view or add events and search for campus resources.
+
+3. **Adoption**  
+   New users see the value in the product or a new feature.
+   - **Number of new users**: Count the weekly registrations and profile creations.
+   - **First-time feature usage**: Measure how often new users interact with features like resource searches or event additions in their first week.
+   - **Profile creation rate**: Track the percentage of new users who complete their profile setup.
+
+4. **Retention**  
+   Users keep coming back to the app to complete key actions.
+   - **Returning users**: Measure the frequency of app re-usage.
+   - **Retention rate**: Monitor the percentage of users returning within 1 week, 1 month, and 3 months.
+   - **Frequency of returning users**: Track how often users revisit to interact with resources or view events.
+   - **User churn rate**: Measure the percentage of users who stop using the app over time.
+
+5. **Task Success**  
+   Users complete their goals quickly and easily.
+   - **Completion rate**: Measure how often users successfully navigate to a campus resource, add an event, or view event details.
+   - **Error rate**: Track instances where users abandon tasks or encounter issues.
+   - **Time on task**: Measure the average time taken to complete key tasks like finding a resource or adding an event.
+
 
 # API Documentation
 
