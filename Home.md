@@ -4,6 +4,9 @@ Welcome to the Campus_Resource_Locator wiki!
 The Campus Resource Locator app was developed to help students navigate the URI campus with ease. It provides building locations, a map interface powered by Google Maps, details about the resources available within buildings, events on campus through URI, and events that users can create. The app was developed by a team of four using FlutterFlow over a span of two months. To handle storing data and authentification, Firebase was used to work hand in hand with FlutterFlow. 
 
 # Architecture
+Purpose: The apps front end was developed using FlutterFlow which was perfect for handling all of the user interface, including buttons, art, or display adjustments. Firebase was used to handle the server side of the app, storing information on things like events and user logins, and handling authentification of these users. 
+
+
 Frontend Architecture
 * Framework: FlutterFlow for rapid prototyping and design.
 
