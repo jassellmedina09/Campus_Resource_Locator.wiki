@@ -47,6 +47,8 @@ Database Diagram:
 
 
 Collections and Documents: Description of each collection and the structure of its documents.
+Details of the fields within each document, including data types and any relationships between collections.
+
 Events: Stores information on events. If the event is public, who is attending, who its created by, the date it was created, a description of the event, the image that was posted with the event, the location of it, and lastly the title of the event.
 
 Locations: Store information on locations. The address of the location, the classes at that location, the coordinates, and the features the buildings have. 
@@ -58,7 +60,6 @@ Users: Stors users information. It stores if the user is a manager, the time the
 
 
 
-Fields and Data Types: Details of the fields within each document, including data types and any relationships between collections.
 JSON Schema. 305Soft standard JSON schema
 
 
