@@ -34,7 +34,11 @@ Wireframe:
 <img width="695" alt="appDrawing" src="https://github.com/user-attachments/assets/918a3756-557c-4054-b1f5-6b78c033581d" />
 
 
-App Screen Flow: Flowchart showing the sequence of user interactions and transitions between screens.
+App Screen Flow:
+
+<img width="257" alt="Flow" src="https://github.com/user-attachments/assets/aae3eb04-be50-4844-bc59-447f6b7c62b6" />
+
+
 
 
 # Database Schema
