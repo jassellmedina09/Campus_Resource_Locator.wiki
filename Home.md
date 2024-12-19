@@ -58,7 +58,9 @@ Ride: Stores information on users location goals. It gets the users destination 
 Users: Stors users information. It stores if the user is a manager, the time they created their account, their display name, email, major, their profile picture, and the events they saved.
 
 
-JSON Schema. 305Soft standard JSON schema
+JSON Schema:
+
+[schema.json](https://github.com/user-attachments/files/18192916/schema.json)
 
 
 # Metrics
@@ -70,7 +72,9 @@ The HEART framework is used to measure and improve the user experience through t
 1. **Happiness**  
    Users find the app helpful, fun, and easy to use.
    - **Leaving 4-5 stars**: Track user ratings in app stores or within the app.
-   - **Leaving reviews**: Collect user feedback through review prompts.
+   - **Leaving reviews**: Collect user fee
+[schema.json](https://github.com/user-attachments/files/18192916/schema.json)
+dback through review prompts.
    - **Re-using the app**: Monitor repeat engagement over time.
    - **Net Promoter Score (NPS)**: Survey users on how likely they are to recommend the app to other students.
    - **In-app user rating**: Include options for users to rate their experience on navigation, resource locating, and event discovery.
