@@ -46,8 +46,18 @@ Database Diagram:
 <img width="1157" alt="Collections" src="https://github.com/user-attachments/assets/53207578-b7dd-4287-aa52-0415e8da9f25" />
 
 
-
 Collections and Documents: Description of each collection and the structure of its documents.
+Events: Stores information on events. If the event is public, who is attending, who its created by, the date it was created, a description of the event, the image that was posted with the event, the location of it, and lastly the title of the event.
+
+Locations: Store information on locations. The address of the location, the classes at that location, the coordinates, and the features the buildings have. 
+
+Ride: Stores information on users location goals. It gets the users destination address as well as their destination location in coordinates. 
+
+Users: Stors users information. It stores if the user is a manager, the time they created their account, their display name, email, major, their profile picture, and the events they saved.
+
+
+
+
 Fields and Data Types: Details of the fields within each document, including data types and any relationships between collections.
 JSON Schema. 305Soft standard JSON schema
 
