@@ -58,8 +58,6 @@ Ride: Stores information on users location goals. It gets the users destination 
 Users: Stors users information. It stores if the user is a manager, the time they created their account, their display name, email, major, their profile picture, and the events they saved.
 
 
-
-
 JSON Schema. 305Soft standard JSON schema
 
 
