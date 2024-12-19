@@ -53,9 +53,7 @@ JSON Schema. 305Soft standard JSON schema
 
 
 # Metrics
-Here's the formatted section based on the provided information:
 
----
 
 ### **E. Metrics**
 
