@@ -39,9 +39,18 @@ App Screen Flow:
 <img width="257" alt="Flow" src="https://github.com/user-attachments/assets/aae3eb04-be50-4844-bc59-447f6b7c62b6" />
 
 
-
-
 # Database Schema
+Purpose: The Firestore database used in the app contains four collections. The collections are for users, events, locations, and ride which is map data. 
+
+Database Diagram: 
+<img width="1157" alt="Collections" src="https://github.com/user-attachments/assets/53207578-b7dd-4287-aa52-0415e8da9f25" />
+
+
+
+Collections and Documents: Description of each collection and the structure of its documents.
+Fields and Data Types: Details of the fields within each document, including data types and any relationships between collections.
+JSON Schema. 305Soft standard JSON schema
+
 
 # Metrics
 
