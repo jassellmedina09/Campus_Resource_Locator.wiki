@@ -28,10 +28,11 @@ Key Components:
 # UX Flow
 Purpose: The user experience flow is great on Campus Resource Locator. This is because there are big easy to read buttons to navigate throughout the app that make interaction very easy.  
 
-Wireframes:
+Wireframe:
 
 
 <img width="695" alt="appDrawing" src="https://github.com/user-attachments/assets/918a3756-557c-4054-b1f5-6b78c033581d" />
+
 
 App Screen Flow: Flowchart showing the sequence of user interactions and transitions between screens.
 
