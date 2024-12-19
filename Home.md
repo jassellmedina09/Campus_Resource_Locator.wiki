@@ -107,6 +107,118 @@ The HEART framework is used to measure and improve the user experience through t
 
 
 # API Documentation
+<h4><strong>Purpose</strong></h4>
+<p>This section documents the Web APIs and custom cloud functions used by the app. It includes endpoints, request methods, data formats, and authentication mechanisms.</p>
+<hr>
+<h4><strong>API Endpoints</strong></h4>
+
+Endpoint | Method | Description
+-- | -- | --
+/createGoogleMapsLink | Custom Function | Generates a Google Maps link for navigation with a polyline and step-by-step directions based on the user's location and a list of destination coordinates.
+/uploadBuildingsCSV | POST | Accepts a .csv file containing building information (name, coordinates, description) for batch upload to the database.
+
+
+<hr>
+<h4><strong>Request and Response Formats</strong></h4>
+<h5><strong>1. <code inline="">createGoogleMapsLink</code></strong></h5>
+<ul>
+<li>
+<p><strong>Purpose</strong>: Generate a Google Maps link with directions between user location and multiple destinations.</p>
+</li>
+<li>
+<p><strong>Request Format</strong>:<br>
+<strong>Headers</strong>:</p>
+<ul>
+<li><code inline="">Content-Type</code>: <code inline="">application/json</code></li>
+</ul>
+<p><strong>Body</strong>:</p>
+<pre><code class="language-json">{
+  "from": "LatLng(lat: 41.7974821, lng: -71.4388301)",  
+  "to": ["Building1LatLng", "Building2LatLng"]  
+}
+</code></pre>
+</li>
+<li>
+<p><strong>Response Format</strong>:</p>
+<pre><code class="language-json">{
+  "googleMapsLink": "https://www.google.com/maps/dir/41.7974821,-71.4388301/Building1LatLng/Building2LatLng"
+}
+</code></pre>
+</li>
+</ul>
+<h5><strong>2. <code inline="">uploadBuildingsCSV</code></strong></h5>
+<ul>
+<li>
+<p><strong>Purpose</strong>: Upload a <code inline="">.csv</code> file containing building details.</p>
+</li>
+<li>
+<p><strong>Request Format</strong>:<br>
+<strong>Headers</strong>:</p>
+<ul>
+<li><code inline="">Content-Type</code>: <code inline="">multipart/form-data</code></li>
+</ul>
+<p><strong>Body</strong>:</p>
+<ul>
+<li>File: <code inline="">.csv</code> containing fields (<code inline="">Building Name</code>, <code inline="">Latitude</code>, <code inline="">Longitude</code>, <code inline="">Description</code>)</li>
+</ul>
+</li>
+<li>
+<p><strong>Response Format</strong>:</p>
+<pre><code class="language-json">{
+  "status": "success",
+  "uploadedCount": 25,
+  "errors": []
+}
+</code></pre>
+</li>
+</ul>
+<hr>
+<h4><strong>Authentication</strong></h4>
+<p>The app uses Firebase Authentication to manage user sessions and API access.</p>
+<ul>
+<li>
+<p><strong>Mechanism</strong>:<br>
+Users must sign in through Firebase Authentication. Upon sign-in, an authenticated session is established.</p>
+</li>
+<li>
+<p><strong>Custom Function (<code inline="">createGoogleMapsLink</code>)</strong>:<br>
+This function uses location data provided by authenticated users and does not require additional API keys since the Google Maps widget in FlutterFlow handles map rendering.</p>
+</li>
+</ul>
+<hr>
+<h4><strong>Custom Function: <code inline="">createGoogleMapsLink</code></strong></h4>
+<pre><code class="language-dart">String? createGoogleMapsLink(
+  String from,
+  List&lt;String&gt; to,
+) {
+  // Ensure input validation
+  if (from.isEmpty || to.isEmpty) {
+    return null;
+  }
+
+  // Extract latitude and longitude from the 'from' location string
+  RegExp regExp = RegExp(r"lat: (-?\d+\.\d+), lng: (-?\d+\.\d+)");
+  final match = regExp.firstMatch(from);
+  if (match == null) {
+    return null;
+  }
+
+  // Extract latitude and longitude values
+  String lat = match.group(1)!;
+  String lng = match.group(2)!;
+
+  // Construct the Google Maps URL
+  String googleMapsLink = 'https://www.google.com/maps/dir/$lat,$lng/';
+  for (int i = 0; i &lt; to.length; i++) {
+    googleMapsLink += to[i];
+    if (i &lt; to.length - 1) {
+      googleMapsLink += '/';
+    }
+  }
+
+  return googleMapsLink;
+}
+</code></pre>
 
 # Backend Services
 
