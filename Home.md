@@ -218,6 +218,141 @@ This function uses location data provided by authenticated users and does not re
 }
 </code></pre>
 
-# Backend Services
+<hr>
+<h1><strong>Backend Services</strong></h1>
+<h2><strong>Purpose</strong></h2>
+<p>This section details the configuration and usage of various backend services integrated into the app.</p>
+<hr>
+<h2><strong>1. Authentication</strong></h2>
+<h3><strong>Configuration and Usage</strong></h3>
+<ul>
+<li><strong>Method(s) Used</strong>:
+<ul>
+<li>Email/Password Authentication via Firebase Authentication.</li>
+</ul>
+</li>
+</ul>
+<h3><strong>Custom Rules and Integrations</strong></h3>
+<ul>
+<li>Password Restrictions:
+<ul>
+<li>Password must meet specific strength requirements (minimum length and complexity).</li>
+<li>Password confirmation is required during signup.</li>
+</ul>
+</li>
+<li>Email Validation:
+<ul>
+<li>Usernames/emails must be unique.</li>
+<li>If an email is already in use, appropriate error messages are displayed during the signup process.</li>
+</ul>
+</li>
+<li>Firebase Authentication seamlessly integrates with other services like Firestore for role-based access control.</li>
+</ul>
+<hr>
+<h2><strong>2. Cloud Functions</strong></h2>
+<h3><strong>Overview of Cloud Functions</strong></h3>
+<p>The app uses Firebase Cloud Functions for handling server-side operations that require additional processing.</p>
 
+Function Name | Trigger | Description
+-- | -- | --
+createGoogleMapsLink | Custom Trigger | Generates a Google Maps link for routing between user location and specified destinations.
+
+
+<h3><strong>Code Example for <code inline="">createGoogleMapsLink</code>:</strong></h3>
+<pre><code class="language-dart">String? createGoogleMapsLink(
+  String from,
+  List&lt;String&gt; to,
+) {
+  // Given the current user location and a list of locations, create a Google Maps link
+  if (from.isEmpty || to.isEmpty) {
+    return null;
+  }
+
+  // Extract latitude and longitude from the 'from' string (e.g., "LatLng(lat: 41.7974821, lng: -71.4388301)")
+  RegExp regExp = RegExp(r"lat: (-?\d+\.\d+), lng: (-?\d+\.\d+)");
+  final match = regExp.firstMatch(from);
+
+  if (match == null) {
+    return null;
+  }
+
+  String lat = match.group(1)!;
+  String lng = match.group(2)!;
+
+  // Build the Google Maps link starting with the latitude and longitude
+  String googleMapsLink = 'https://www.google.com/maps/dir/$lat,$lng/';
+
+  for (int i = 0; i &lt; to.length; i++) {
+    googleMapsLink += to[i];
+    if (i &lt; to.length - 1) {
+      googleMapsLink += '/';
+    }
+  }
+
+  return googleMapsLink;
+}
+</code></pre>
+<hr>
+<h2><strong>3. Database Security</strong></h2>
+<h3><strong>Security Rules</strong></h3>
+<p>The app uses Firebase Firestore, and security rules are set to ensure user data protection:</p>
+<ul>
+<li><strong>Read/Write Restrictions</strong>:
+<ul>
+<li>Users can only read/write data that belongs to their account.</li>
+<li>Admin privileges are required for editing system-wide configurations.</li>
+</ul>
+</li>
+<li><strong>Validation</strong>:
+<ul>
+<li>Data fields (e.g., username, email) are validated for proper formatting.</li>
+<li>No unauthenticated access is allowed.</li>
+</ul>
+</li>
+</ul>
+<h3><strong>Example Security Rule</strong></h3>
+<pre><code class="language-json">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, write: if request.auth != null &amp;&amp; request.auth.uid == userId;
+    }
+  }
+}
+</code></pre>
+<hr>
+<h2><strong>4. Metrics/Analytics</strong></h2>
+<h3><strong>Services Used</strong></h3>
+<ul>
+<li><strong>Firebase Analytics</strong>:
+<ul>
+<li>Records app usage patterns, such as button clicks and navigation activity.</li>
+<li>Tracks user engagement with surveys and collects satisfaction data.</li>
+</ul>
+</li>
+</ul>
+<h3><strong>Metrics Collected</strong></h3>
+<ul>
+<li><strong>Button Clicks</strong>:<br>
+Recorded for important actions (e.g., resource navigation, event creation) using FlutterFlow's custom actions that directly log data into Firebase.</li>
+<li><strong>Surveys</strong>:<br>
+A survey is presented to new users after their first login, collecting satisfaction and feedback data.</li>
+</ul>
+<hr>
+<h2><strong>5. Remote Configuration</strong></h2>
+<h3><strong>Usage and Configuration</strong></h3>
+<ul>
+<li><strong>Service</strong>: Firebase Remote Config</li>
+<li><strong>Controlled Configurations</strong>:
+<ul>
+<li>Button styles, navigation paths, and event display settings can be updated remotely without requiring an app update.</li>
+</ul>
+</li>
+</ul>
+<h3><strong>Typical Scenarios</strong></h3>
+<ul>
+<li><strong>Example 1</strong>: Button text and behavior changes for A/B testing.</li>
+<li><strong>Example 2</strong>: Dynamic updates to survey questions for collecting different data points.</li>
+</ul>
+<hr>
 # 
