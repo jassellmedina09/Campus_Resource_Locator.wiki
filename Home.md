@@ -6,6 +6,7 @@ The Campus Resource Locator app was developed to help students navigate the URI 
 # Architecture
 Purpose: The apps front end was developed using FlutterFlow which was perfect for handling all of the user interface, including buttons, art, or display adjustments. Firebase was used to handle the server side of the app, storing information on things like events and user logins, and handling authentification of these users. 
 
+<img width="1393" alt="ArchPic" src="https://github.com/user-attachments/assets/ff85eadb-9221-42dc-92d7-4c35d86ed52c" />
 
 Frontend Architecture
 * Framework: FlutterFlow for rapid prototyping and design.
