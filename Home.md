@@ -55,8 +55,6 @@ JSON Schema. 305Soft standard JSON schema
 # Metrics
 
 
-### **E. Metrics**
-
 #### **Metrics Description - HEART Framework**
 The HEART framework is used to measure and improve the user experience through the following metrics:
 
